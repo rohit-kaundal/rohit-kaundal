@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="Progress saved. Thanks for visiting.">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1B2333" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E8823A" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#E8823A" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .serif { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-style: italic; }
+      .fa { animation: a .5s infinite; }
+      .fb { opacity: 0; animation: b .5s infinite; }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spin 1s steps(8) 3 forwards; }
+      .saving { animation: off .2s ease forwards 3s; }
+      .saved { opacity: 0; animation: on .4s ease forwards 3.1s; }
+      .tick { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .4s ease forwards 3.2s; }
+      .flicker { animation: flicker 1.8s ease-in-out infinite; }
+      @keyframes a { 0%,49.9% { opacity: 1; } 50%,100% { opacity: 0; } }
+      @keyframes b { 0%,49.9% { opacity: 0; } 50%,100% { opacity: 1; } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes on { to { opacity: 1; } }
+      @keyframes off { to { opacity: 0; } }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes flicker { 0%,100% { opacity: .7; } 40% { opacity: 1; } 70% { opacity: .55; } }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; } .saving, .fb { opacity: 0; } .saved { opacity: 1; } .tick { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="120" fill="#05070C"/>
+  <rect width="1200" height="120" fill="url(#grid)" opacity=".6"/>
+  <rect x="1" y="1" width="1198" height="118" fill="none" stroke="#1B2333" stroke-width="1.5"/>
+
+  <!-- small dhuni -->
+  <circle cx="84" cy="70" r="56" fill="url(#glow)" class="flicker"/>
+  <rect x="62" y="84" width="44" height="6" fill="#9A4A1C"/>
+  <g class="fa">
+    <g fill="#E8823A"><rect x="66" y="78" width="36" height="6"/><rect x="70" y="72" width="28" height="6"/><rect x="76" y="66" width="18" height="6"/><rect x="82" y="60" width="6" height="6"/></g>
+    <g fill="#F5A766"><rect x="74" y="78" width="20" height="6"/><rect x="80" y="72" width="10" height="6"/></g>
+  </g>
+  <g class="fb">
+    <g fill="#E8823A"><rect x="66" y="78" width="36" height="6"/><rect x="68" y="72" width="28" height="6"/><rect x="72" y="66" width="18" height="6"/><rect x="76" y="60" width="6" height="6"/><rect x="92" y="66" width="6" height="6"/></g>
+    <g fill="#F5A766"><rect x="74" y="78" width="20" height="6"/><rect x="76" y="72" width="10" height="6"/></g>
+  </g>
+
+  <!-- save state -->
+  <g class="mono" letter-spacing="1.5">
+    <g class="saving">
+      <g class="spin" fill="#E8A33D">
+        <rect x="157" y="44" width="4" height="8"/><rect x="157" y="68" width="4" height="8" opacity=".3"/>
+        <rect x="145" y="58" width="8" height="4" opacity=".55"/><rect x="165" y="58" width="8" height="4" opacity=".8"/>
+      </g>
+      <text x="190" y="66" font-size="16" fill="#E8A33D">SAVING PROGRESS…</text>
+    </g>
+    <g class="saved">
+      <rect x="146" y="46" width="28" height="28" fill="none" stroke="#3FC5C9" stroke-width="1.5"/>
+      <path d="M153 60 L158 66 L168 54" fill="none" stroke="#3FC5C9" stroke-width="2.5" pathLength="1" class="tick"/>
+      <text x="190" y="66" font-size="16" fill="#3FC5C9">PROGRESS SAVED</text>
+    </g>
+  </g>
+
+  <text x="1160" y="56" text-anchor="end" class="serif" font-size="26" fill="#E7EBF2">Thanks for <tspan fill="#F5A766">visiting.</tspan></text>
+  <text x="1160" y="84" text-anchor="end" class="mono" font-size="12" letter-spacing="1.5" fill="#8494B0">NEXT LEVEL → ROHITKAUNDAL.COM</text>
+</svg>
